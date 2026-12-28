@@ -61,7 +61,7 @@ async function analyzeResume() {
       throw new Error("API returned invalid JSON.");
     }
 
-    if (!response.ok || data.success !== true) {
+    if (!response.ok ) {
       console.error("API STATUS:", response.status);
       console.error("API RESPONSE:", data);
 
