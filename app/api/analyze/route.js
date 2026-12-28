@@ -156,7 +156,8 @@ ${jobDescription}
     return NextResponse.json(
       {
         success: false,
-        error: error.message || "Resume analysis failed."
+        error: error.message || "Resume analysis failed.",
+        details: error.status || error.code || "Unknown error"
       },
       { status: 500 }
     );
