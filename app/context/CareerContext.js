@@ -10,15 +10,16 @@ import {
 
 const CareerContext = createContext(null);
 
-export function CareerProvider({ children }) {
-  const [careerProfile, setCareerProfile] = useState({
-    originalResume: "",
-    createdResume: "",
-     uploadedResumeName: "",
-    jobDescription: "",
-    analysis: null
-  });
+const initialProfile = {
+  originalResume: "",
+  createdResume: "",
+  uploadedResumeName: "",
+  jobDescription: "",
+  analysis: null
+};
 
+export function CareerProvider({ children }) {
+  const [careerProfile, setCareerProfile] = useState(initialProfile);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
@@ -26,7 +27,12 @@ export function CareerProvider({ children }) {
       const saved = localStorage.getItem("careerProfile");
 
       if (saved) {
-        setCareerProfile(JSON.parse(saved));
+        const parsed = JSON.parse(saved);
+
+        setCareerProfile({
+          ...initialProfile,
+          ...parsed
+        });
       }
     } catch (error) {
       console.error("Profile loading error:", error);
@@ -51,11 +57,16 @@ export function CareerProvider({ children }) {
     }));
   };
 
+  const clearCareerProfile = () => {
+    setCareerProfile(initialProfile);
+  };
+
   return (
     <CareerContext.Provider
       value={{
         careerProfile,
         saveCareerProfile,
+        clearCareerProfile,
         loaded
       }}
     >

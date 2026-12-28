@@ -7,76 +7,96 @@ import ResumeCreator from "./ResumeCreator";
  import ResumeUpload from "./ResumeUpload";
 
 export default function ResumeAnalyzer() {
-    const { saveCareerProfile } = useCareer();
+    const { saveCareerProfile, careerProfile  } = useCareer();
   const [resume, setResume] = useState("");
   const [jobDescription, setJobDescription] = useState("");
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  async function analyzeResume() {
-    
-    setError("");
-    setResult(null);
+  
+async function analyzeResume() {
+  setError("");
+  setResult(null);
 
-    if (!resume.trim() || !jobDescription.trim()) {
-      setError("Please enter both your resume and job description.");
-      return;
-    }
+  const resumeToAnalyze = resume || "";
 
-    setLoading(true);
-
-    try {
-      const response = await fetch("/api/analyze", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          resume,
-          jobDescription,
-        }),
-      });
-
-      const contentType = response.headers.get("content-type") || "";
-      const text = await response.text();
-
-      if (!contentType.includes("application/json")) {
-        throw new Error(
-          `Unexpected API response. Status: ${response.status}. Check app/api/analyze/route.js`
-        );
-      }
-
-      let data;
-
-      try {
-        data = JSON.parse(text);
-      } catch {
-        throw new Error("API returned invalid JSON.");
-      }
-
-      if (!response.ok || data.success !== true) {
-        throw new Error(data.error || "Resume analysis failed.");
-      }
-
-      setResult(data);
-      saveCareerProfile({
-  originalResume: resume,
-  jobDescription: jobDescription,
-  analysis: data
-});
-    } catch (err) {
-      console.error("Resume Analyzer Error:", err);
-      setError(err.message || "Unable to connect to AI service.");
-    } finally {
-      setLoading(false);
-    }
+  if (!resumeToAnalyze.trim() || !jobDescription.trim()) {
+    setError(
+      "Please upload or enter your resume and provide a job description."
+    );
+    return;
   }
 
-  const score = Math.max(
-    0,
-    Math.min(100, Number(result?.ats_score) || 0)
-  );
+  setLoading(true);
+
+  try {
+    const response = await fetch("/api/analyze", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        resume: resumeToAnalyze,
+        jobDescription,
+      }),
+    });
+
+    const contentType =
+      response.headers.get("content-type") || "";
+
+    const text = await response.text();
+
+    if (!contentType.includes("application/json")) {
+      throw new Error(
+        `Unexpected API response. Status: ${response.status}.`
+      );
+    }
+
+    let data;
+
+    try {
+      data = JSON.parse(text);
+    } catch {
+      throw new Error("API returned invalid JSON.");
+    }
+
+    if (!response.ok || data.success !== true) {
+      console.error("API STATUS:", response.status);
+      console.error("API RESPONSE:", data);
+
+      throw new Error(
+        data.error || "Resume analysis failed."
+      );
+    }
+
+    setResult(data);
+
+    saveCareerProfile({
+      originalResume: resumeToAnalyze,
+      jobDescription,
+      analysis: data,
+    });
+
+  } catch (err) {
+    console.error("Resume Analyzer Error:", err);
+
+    setError(
+      err instanceof Error
+        ? err.message
+        : "Unable to connect to AI service."
+    );
+
+  } finally {
+    setLoading(false);
+  }
+}
+
+const score = Math.max(
+  0,
+  Math.min(100, Number(result?.ats_score) || 0)
+);
+
 
   return (
     <div style={styles.container}>

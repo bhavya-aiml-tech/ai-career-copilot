@@ -11,7 +11,8 @@ pdfjsLib.GlobalWorkerOptions.workerSrc =
 
 export default function ResumeUpload() {
   const { saveCareerProfile, careerProfile } = useCareer();
-
+  const [extractedResume, setExtractedResume] = useState("");
+  const [uploadedFileName, setUploadedFileName] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -91,11 +92,10 @@ if (!extractedText.trim()) {
 }
 
 
-      saveCareerProfile({
-        originalResume: extractedText.trim(),
-        uploadedResumeName: file.name,
-        createdResume: ""
-      });
+     setExtractedResume(extractedText.trim());
+setUploadedFileName(file.name);
+
+setSuccess("Resume extracted successfully. Click Apply to use it.");
 
       setSuccess("Resume uploaded and connected successfully!");
 
@@ -138,14 +138,38 @@ if (!extractedText.trim()) {
           {success}
         </p>
       )}
+{extractedResume && (
+  <button
+    onClick={() => {
+      saveCareerProfile({
+        originalResume: extractedResume,
+        uploadedResumeName: uploadedFileName,
+      });
 
+      setSuccess("Resume applied successfully!");
+      setExtractedResume("");
+    }}
+    style={{
+      marginTop: "12px",
+      padding: "10px 20px",
+      background: "#2563eb",
+      color: "#fff",
+      border: "none",
+      borderRadius: "8px",
+      cursor: "pointer",
+    }}
+  >
+    Apply This Resume
+  </button>
+)}
       {error && (
         <p style={{ color: "red", marginTop: "12px" }}>
           {error}
         </p>
       )}
 
-      {careerProfile.uploadedResumeName && (
+      {careerProfile.originalResume?.trim() &&
+      careerProfile.uploadedResumeName && (
         <p style={{ marginTop: "12px", color: "#2563eb" }}>
           Connected resume: {careerProfile.uploadedResumeName}
         </p>
