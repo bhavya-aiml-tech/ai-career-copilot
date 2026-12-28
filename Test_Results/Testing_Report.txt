@@ -1,0 +1,124 @@
+# AI Career Copilot – Resume Analyzer Testing Report
+
+## Project Details
+- Project Name: AI Career Copilot
+- Module: AI Resume Analyzer
+- Testing Type: Functional Testing
+- Number of Test Cases: 5
+
+## Test Results
+
+### Test Case 1 – Fresher Resume
+- Resume Type: Computer Science Fresher
+- ATS / Match Score: 75/100
+- Missing Keywords: Algorithms, REST APIs, React
+- Incorrect Missing Keyword: Version Control (Git was already listed)
+- Suggestions Quality: Good, with minor generic suggestions
+- Interview Questions: Relevant
+- Status: Pass with minor issues
+
+Observations:
+The Resume Analyzer successfully generated a job match score, matched skills, missing keywords, improvement suggestions, an improved summary, interview questions, and a learning roadmap. However, it incorrectly identified Version Control as missing despite Git being present in the resume.
+
+### Test Case 2 – Java Developer Resume
+- Resume Type: Java Developer
+- ATS / Match Score: 65/100
+- Missing Keywords: REST API, Debugging
+- Incorrect Missing Keyword: Junior Java Developer (job title, not a skill)
+- Suggestions Quality: Good
+- Interview Questions: Relevant
+- Learning Roadmap: Relevant
+- Status: Pass with minor issues
+
+Observations:
+The Resume Analyzer successfully identified Java, OOP, Spring Boot, SQL, MySQL, Git, and other relevant skills. It generated a reasonable match score and useful recommendations. However, it incorrectly included the job title "Junior Java Developer" in the missing keywords list. The system should distinguish job titles from technical skills.
+
+### Test Case 3 – Python Developer Resume
+- Resume Type: Python Developer
+- ATS / Match Score: 65/100
+- Missing Keywords: REST API, Testing, AWS, Algorithms
+- Incorrect Missing Keywords: Django (Basic knowledge was listed in resume); Debugging (Exception Handling was listed, but debugging experience was not explicitly mentioned)
+- Omitted Matched Skills: MySQL, SQLite, JavaScript, HTML, CSS
+- Suggestions Quality: Good
+- Interview Questions: Relevant
+- Learning Roadmap: Relevant
+- Status: Pass with improvement required
+
+Observations:
+The Resume Analyzer generated a job match score, skill comparison, improvement suggestions, interview questions, and a learning roadmap. However, it incorrectly identified Django as missing despite its presence in the resume. It also omitted several existing technical skills from the matched skills section. Skill extraction and keyword matching need improvement.
+
+### Test Case 4 – Experienced Frontend Developer
+- Resume Type: Experienced Frontend Developer (3+ Years)
+- ATS / Match Score: 75/100
+- Missing Keywords: Redux, React Testing Library, Accessibility
+- Incorrect Missing Keyword: Cross-browser Compatibility (browser compatibility was mentioned in the resume)
+- Suggestions Quality: Good
+- Interview Questions: Relevant
+- Learning Roadmap: Relevant
+- Status: Pass with minor issues
+
+Observations:
+The Resume Analyzer successfully identified the candidate's professional experience, React.js, TypeScript, JavaScript, REST API integration, and performance optimization skills. It generated relevant interview questions and advanced learning recommendations. However, it incorrectly identified cross-browser compatibility as missing despite its mention in the previous work experience. The improved summary also slightly overstated Agile experience.
+
+### Test Case 5 – Experienced Senior Data Analyst
+- Resume Type: Experienced Data Analyst (4+ Years)
+- ATS / Match Score: 95/100
+- Missing Keywords: None reported
+- Matched Skills: Python, SQL, Excel, Power BI, Tableau, Pandas, NumPy, Matplotlib, Data Cleaning, EDA, Statistical Analysis, Data Visualization
+- Suggestions Quality: Good
+- Interview Questions: Relevant
+- Learning Roadmap: Relevant
+- Status: Pass
+
+# OVERALL TESTING CONCLUSION
+
+## Testing Summary
+
+The AI Career Copilot Resume Analyzer was tested using five different sample resumes representing different experience levels and technical roles:
+
+1. Computer Science Fresher
+2. Java Developer
+3. Python Developer
+4. Experienced Frontend Developer
+5. Senior Data Analyst
+
+The system successfully generated resume analysis results for all five test cases.
+
+## Overall Results
+
+- Total Test Cases: 5
+- Successfully Generated Analyses: 5
+- Average Job Match Score: 75/100
+- Highest Job Match Score: 95/100
+- Lowest Job Match Score: 65/100
+
+## Key Observations
+
+- The system successfully evaluates resumes against provided job descriptions.
+- It identifies matched skills and potential missing keywords.
+- It generates personalized resume improvement suggestions.
+- It provides relevant interview questions based on candidate profiles.
+- It generates learning roadmaps to help candidates address skill gaps.
+- It supports both fresher and experienced candidate profiles.
+
+Some limitations were also identified:
+
+- Occasional incorrect missing-keyword identification.
+- Some existing skills were omitted from matched skills.
+- A few recommendations and improved summaries contained assumptions not explicitly supported by the resume.
+
+## Final Conclusion
+
+Based on the five test cases, the AI Career Copilot Resume Analyzer demonstrated successful functional performance across different candidate profiles and job roles.
+
+The system provides useful job-match insights, skill-gap identification, resume improvement suggestions, interview preparation questions, and career learning recommendations.
+
+Although minor keyword-matching and content-accuracy improvements are required, the testing results demonstrate that the Resume Analyzer is functional and provides useful preliminary career guidance.
+
+## Final Testing Status
+
+PASS – All 5 test cases generated analysis successfully.
+
+Further improvements are recommended to enhance keyword accuracy, skill matching, and evidence-based recommendations.
+
+Note: The generated job match scores are AI estimates and do not represent actual employer ATS scores.
